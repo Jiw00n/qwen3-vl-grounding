@@ -1,0 +1,21 @@
+{
+  "name": "mmmu-pro",
+  "difficulty": "vlm-hard",
+  "report_score": 53.2,
+  "dataset": {
+    "repo": "MMMU/MMMU_Pro",
+    "revision": "main",
+    "config": "standard (10 options)",
+    "split": "test",
+    "files": [
+      "standard (10 options)/*.parquet",
+      "README.md",
+      "eval.yaml"
+    ]
+  },
+  "default_repeats": 1,
+  "primary_metric": "accuracy",
+  "prompt_mode": "cot",
+  "protocol": "MMMU-Pro standard 10-option test set; zero-shot multimodal CoT prompt; deterministic generation; official-style MCQ extraction",
+  "comparison_note": "Qwen3-VL Technical Report (Table 4) reports 53.2 for Qwen3-VL-4B-Instruct on MMMU-Pro, but the report does not expose enough benchmark-specific detail to prove an exact protocol match. This project additionally forces temperature=0 for deterministic preservation testing, whereas Qwen's public Instruct VLM generation defaults use temperature=0.7. Therefore 53.2 is stored as a reference, not treated as directly comparable."
+}

@@ -1,0 +1,10 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# GroundCUA experiment artifacts
+qwen-vl-finetune/benchmark_logs/
+qwen-vl-finetune/training_logs/
+qwen-vl-finetune/output/
+qwen-vl-finetune/*.log

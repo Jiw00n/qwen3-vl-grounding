@@ -1,0 +1,17 @@
+{
+  "name": "mmlu-pro",
+  "difficulty": "hard",
+  "report_score": 67.1,
+  "dataset": {
+    "repo": "TIGER-Lab/MMLU-Pro",
+    "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "files": [
+      "data/*.parquet"
+    ]
+  },
+  "split": "test; validation used only for 5-shot demonstrations",
+  "default_repeats": 1,
+  "primary_metric": "accuracy",
+  "protocol": "5-shot category-specific validation CoT; generation accuracy",
+  "comparison_note": "공식 MMLU-Pro API 평가 방식의 분야별 5-shot CoT를 따른다. 생성 설정은 Qwen 보고서 값으로 고정한다. Qwen 보고서가 동일한 few-shot·프롬프트를 썼는지는 미확인이다. 최종 답을 못 찾으면 오답으로 기록하며 선택지를 무작위로 추측하지 않는다."
+}

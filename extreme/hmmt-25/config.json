@@ -1,0 +1,17 @@
+{
+  "name": "hmmt-25",
+  "difficulty": "extreme",
+  "report_score": 30.7,
+  "dataset": {
+    "repo": "MathArena/hmmt_feb_2025",
+    "revision": "6fdc4277120810ff75aa22d2d5489b91f7a262a1",
+    "files": [
+      "data/*.parquet"
+    ]
+  },
+  "split": "train (HMMT February 2025 evaluation questions)",
+  "default_repeats": 16,
+  "primary_metric": "accuracy",
+  "protocol": "local 0-shot boxed-answer CoT; Math-Verify 0.8.0 equivalence; mean over 16 generations",
+  "comparison_note": "공개 MathArena February 2025 30문항을 사용한다. 보고서의 HMMT-25가 이 데이터 revision과 동일한지는 미확인이다. Math-Verify 0.8.0으로 최종 수식 동치성을 비교하고, 파싱 실패와 오답을 기록한다. 16회 평균은 로컬 선택이며 pass@16이 아니다."
+}

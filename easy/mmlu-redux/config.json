@@ -1,0 +1,17 @@
+{
+  "name": "mmlu-redux",
+  "difficulty": "easy",
+  "report_score": 81.5,
+  "dataset": {
+    "repo": "edinburgh-dawg/mmlu-redux-2.0",
+    "revision": "372ea425445d51e1ba1188c56e5e893f8138621f",
+    "files": [
+      "*/data-*.arrow"
+    ]
+  },
+  "split": "test (57 subjects), ok + corrected wrong_groundtruth",
+  "default_repeats": 1,
+  "primary_metric": "accuracy",
+  "protocol": "local 0-shot CoT; corrected labels; ok/wrong_groundtruth only",
+  "comparison_note": "보고서는 Redux 버전·필터·few-shot 수를 명시하지 않았다. 여기서는 Redux 2.0의 ok를 유지하고 wrong_groundtruth는 correct_answer로 교정하며, 나머지 오류 유형은 제외한다. 이 정책과 0-shot CoT는 로컬 평가 선택이다."
+}

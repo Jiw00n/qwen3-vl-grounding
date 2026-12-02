@@ -1,0 +1,17 @@
+{
+  "name": "ifeval",
+  "difficulty": "easy",
+  "report_score": 82.3,
+  "dataset": {
+    "repo": "google/IFEval",
+    "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "files": [
+      "ifeval_input_data.jsonl"
+    ]
+  },
+  "split": "train (official evaluation prompts; not training in this project)",
+  "default_repeats": 1,
+  "primary_metric": "prompt_strict",
+  "protocol": "original user prompt, 0-shot; official Google strict/loose evaluator",
+  "comparison_note": "공식 Google 채점기의 prompt-strict, instruction-strict, prompt-loose, instruction-loose를 모두 기록한다. 로컬 주 지표는 prompt_strict이나 보고서 82.3의 세부 집계 종류는 미명시여서 동일 지표임을 확정할 수 없다. 답 형식 지시를 추가하지 않는다."
+}

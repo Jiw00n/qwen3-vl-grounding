@@ -1,0 +1,17 @@
+{
+  "name": "supergpqa",
+  "difficulty": "hard",
+  "report_score": 40.3,
+  "dataset": {
+    "repo": "m-a-p/SuperGPQA",
+    "revision": "4430d4458112c7d4497fdcf94d7cc223313d6acf",
+    "files": [
+      "SuperGPQA-all.jsonl"
+    ]
+  },
+  "split": "all (single released JSONL)",
+  "default_repeats": 1,
+  "primary_metric": "accuracy",
+  "protocol": "local 0-shot CoT; all questions; micro plus category/field/subfield macro",
+  "comparison_note": "전체 micro accuracy와 discipline/field/subfield별 macro accuracy를 기록한다. 보고서의 정확한 평균 방식·프롬프트가 미명시라 로컬 주 지표 micro accuracy와 40.3은 참고 비교다. 전체 질문을 사용하고 데이터셋 difficulty 라벨로 쉬운 문제만 선별하지 않는다."
+}

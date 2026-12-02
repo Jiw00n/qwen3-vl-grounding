@@ -1,0 +1,36 @@
+# Base model weights
+Qwen3-VL-8B-Instruct/
+
+# Datasets
+datasets
+
+# Virtual environments
+.venv-text-eval/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated training and evaluation artifacts
+results/
+checkpoints/
+*.safetensors
+
+# Misc
+.DS_Store
+
+# Local runtime / virtual environments
+.runtime/
+.venv-easyr1/
+
+.runtime/
+.venv-easyr1/
+.venv-qwen-sft/
+.venv*
+
+# Local experiment logs
+groundcua_auto_benchmark.log
+weight_drift.log
+
+# Local base weights
+/Qwen3-VL-4B-Instruct/
