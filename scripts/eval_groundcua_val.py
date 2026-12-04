@@ -45,6 +45,7 @@ def parse_args():
     p.add_argument("--base-url", default="http://127.0.0.1:8002/v1")
     p.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
     p.add_argument("--run-name", required=True)
+    p.add_argument("--benchmark", default="GroundCUA-val", help="Benchmark name to record in results.")
     p.add_argument("--output-root", type=Path, default=Path("results/groundcua"))
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--max-tokens", type=int, default=128)
@@ -157,7 +158,7 @@ def main():
         raise SystemExit(f"No image column in {table.column_names}")
 
     metadata = {
-        "benchmark": "GroundCUA-val",
+        "benchmark": args.benchmark,
         "run_name": args.run_name,
         "model": args.model,
         "parquet": str(args.parquet),
@@ -205,7 +206,7 @@ def main():
             results[item["index"]] = item
             completed += 1
             if completed % 100 == 0 or completed == len(rows):
-                print(f"[GroundCUA] {completed}/{len(rows)}", flush=True)
+                print(f"[{args.benchmark}] {completed}/{len(rows)}", flush=True)
 
     with generations_path.open("w", encoding="utf-8") as f:
         for item in results:
@@ -222,7 +223,7 @@ def main():
     }
     summary = {
         "status": "complete",
-        "benchmark": "GroundCUA-val",
+        "benchmark": args.benchmark,
         "run_name": args.run_name,
         "model": args.model,
         "num_samples": len(results),

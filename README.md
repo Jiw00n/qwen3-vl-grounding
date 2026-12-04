@@ -13,6 +13,37 @@ bash easyr1/examples/qwen3_vl_4b_screenspot_v2_grpo.sh
 
 평가하려는 체크포인트의 `actor` 디렉터리를 EasyR1의 `scripts/model_merger.py --local_dir`에 전달해 Hugging Face 형식으로 변환합니다. 아래 vLLM 스크립트는 기본 설정대로 학습한 step 60과 213 경로를 사용합니다.
 
+## ScreenSpot-Pro SFT
+
+[공식 ScreenSpot-Pro 데이터셋](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro)의 `annotations/`와 `images/`를 `datasets/screenspot-pro/raw/` 아래에 둡니다. 프로젝트 루트에서 SFT 환경을 활성화하고 실행합니다.
+
+```bash
+source .venv-qwen-sft/bin/activate
+data="$PWD/datasets/screenspot-pro"
+sft="$PWD/qwen3-vl-src/qwen-vl-finetune"
+
+python easyr1/tools/prepare_screenspot_pro.py
+python "$sft/tools/prepare_groundcua_sft.py" \
+  --input "$data/easyr1/train.parquet" \
+  --output "$data/sft/train.jsonl" \
+  --dataset ScreenSpot-Pro --strict
+
+GROUND_CUA_SFT_JSONL="$data/sft/train.jsonl" \
+  OUTPUT_DIR="$sft/output/screenspot-pro-qwen3-vl-4b-sft-zero3" \
+  bash "$sft/scripts/sft_qwen3_4b_groundcua_full.sh"
+```
+
+기존 ScreenSpot-V2 GRPO와 같은 방식으로 시드 42에서 지시문 행을 섞어 90/10으로 나눕니다. Pro의 픽셀 `[x1,y1,x2,y2]`를 이미지 크기로 정규화해 `0~1000` 좌표와 중심점을 저장합니다. 같은 스크린샷이 양쪽에 등장할 수 있으므로 `easyr1/manifest.json`에 중복 스크린샷 수를 기록합니다.
+
+학습 체크포인트를 vLLM의 포트 8002에서 `screenspot-pro-sft`라는 이름으로 서빙한 뒤, 내부 검증 점수를 계산합니다.
+
+```bash
+python scripts/eval_groundcua_val.py \
+  --parquet datasets/screenspot-pro/easyr1/validation.parquet \
+  --benchmark ScreenSpot-Pro-internal-val --model screenspot-pro-sft \
+  --temperature 0 --output-root results/screenspot-pro --run-name screenspot-pro-sft
+```
+
 ## GroundCUA SFT
 
 GroundCUA의 `instruction_tuning.tar.gz`, `data/`, `images/`를 `datasets/groundcua/` 아래에 준비합니다. `uv`를 설치한 환경에서 아래 명령을 실행합니다.

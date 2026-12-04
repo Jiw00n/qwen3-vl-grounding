@@ -101,7 +101,9 @@ def _select_image_column(available: set[str]) -> str:
     )
 
 
-def convert(input_path: Path, output_path: Path, limit: int | None, strict: bool) -> dict[str, Any]:
+def convert(
+    input_path: Path, output_path: Path, limit: int | None, strict: bool, *, dataset: str = "GroundCUA"
+) -> dict[str, Any]:
     parquet = pq.ParquetFile(input_path)
     # ParquetFile.schema.names exposes physical leaf names. For a list<string>
     # column such as `images`, the physical leaf may be named `element`.
@@ -163,7 +165,7 @@ def convert(input_path: Path, output_path: Path, limit: int | None, strict: bool
                 break
 
     manifest = {
-        "dataset": "GroundCUA",
+        "dataset": dataset,
         "format": "Qwen3-VL SFT JSONL",
         "source_parquet": str(input_path.resolve()),
         "output_jsonl": str(output_path.resolve()),
@@ -185,13 +187,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--dataset", default="GroundCUA", help="Dataset name to record in the manifest.")
     parser.add_argument("--limit", type=int, default=None, help="Write only the first N valid rows (smoke testing).")
     parser.add_argument("--strict", action="store_true", help="Stop on the first invalid row instead of skipping it.")
     args = parser.parse_args()
 
     if not args.input.is_file():
         raise FileNotFoundError(args.input)
-    manifest = convert(args.input, args.output, args.limit, args.strict)
+    manifest = convert(args.input, args.output, args.limit, args.strict, dataset=args.dataset)
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 
