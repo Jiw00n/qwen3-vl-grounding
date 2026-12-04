@@ -66,6 +66,9 @@ python3 -m verl.trainer.main \
     worker.rollout.n=4 \
     worker.rollout.temperature=1.0 \
     worker.rollout.top_p=1.0 \
+    worker.rollout.val_override_config.temperature=0.0 \
+    worker.rollout.val_override_config.top_p=1.0 \
+    worker.rollout.val_override_config.n=1 \
     worker.rollout.limit_images=1 \
     worker.rollout.gpu_memory_utilization=${ROLLOUT_GPU_UTIL} \
     worker.rollout.tensor_parallel_size=1 \
